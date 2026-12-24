@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Vídeo IA — 100% Grátis na Nuvem</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: {
+              950: '#09090b',
+              900: '#111115',
+              850: '#16161c',
+              800: '#1c1c24',
+              700: '#272732'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: #111115;
+      border: 1px solid #272732;
+      border-radius: 14px;
+    }
+    .gradient-btn {
+      background: linear-gradient(135deg, #10b981 0%, #059669 50%, #0284c7 100%);
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+    .gradient-btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .gradient-btn:active:not(:disabled) { transform: scale(0.99); }
+    .secondary-btn {
+      background: #16161c;
+      border: 1px solid #272732;
+      transition: all 0.15s ease;
+    }
+    .secondary-btn:hover { background: #1c1c24; border-color: #3f3f46; }
+    .chip-btn {
+      border: 1px solid #272732;
+      background: #16161c;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover { border-color: #52525b; background: #1c1c24; }
+    .chip-btn.active {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      color: #a7f3d0;
+    }
+    .tab-btn {
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #1c1c24;
+      color: #ffffff;
+      border-color: #3f3f46;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #272732; border-radius: 4px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-surface-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 shadow-lg shadow-emerald-950/40">
+          <i data-lucide="sparkles" class="h-5 w-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="truncate text-sm font-semibold tracking-tight text-white sm:text-base">Gerador de Vídeo IA</h1>
+          <p class="hidden text-[11px] text-zinc-400 sm:block">Geração de vídeo do zero • 100% grátis na nuvem</p>
+        </div>
+      </div>
+
+      <nav class="hidden items-center gap-1 rounded-xl border border-zinc-800 bg-surface-900 p-1 md:flex" aria-label="Navegação principal">
+        <button data-tab="studio" class="tab-btn active flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-white">
+          <i data-lucide="wand-2" class="h-3.5 w-3.5"></i> Gerar Vídeo
+        </button>
+        <button data-tab="storyboard" class="tab-btn flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-white">
+          <i data-lucide="layers" class="h-3.5 w-3.5"></i> 60s em Cenas
+        </button>
+        <button data-tab="spaces" class="tab-btn flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-white">
+          <i data-lucide="cloud" class="h-3.5 w-3.5"></i> GPUs Grátis
+        </button>
+        <button data-tab="gallery" class="tab-btn flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-white">
+          <i data-lucide="bookmark" class="h-3.5 w-3.5"></i> Salvos
+          <span id="galleryCountBadge" class="ml-0.5 rounded-full bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">0</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span>ZeroGPU • Grátis</span>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="flex border-t border-zinc-800/80 px-3 py-1.5 gap-1 md:hidden overflow-x-auto">
+      <button data-tab="studio" class="tab-btn active flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-white">
+        <i data-lucide="wand-2" class="h-3.5 w-3.5"></i> Gerar
+      </button>
+      <button data-tab="storyboard" class="tab-btn flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-zinc-400">
+        <i data-lucide="layers" class="h-3.5 w-3.5"></i> 60s
+      </button>
+      <button data-tab="spaces" class="tab-btn flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-zinc-400">
+        <i data-lucide="cloud" class="h-3.5 w-3.5"></i> GPUs Grátis
+      </button>
+      <button data-tab="gallery" class="tab-btn flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-zinc-400">
+        <i data-lucide="bookmark" class="h-3.5 w-3.5"></i> Salvos
+        <span id="galleryCountBadgeMobile" class="rounded-full bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-5 pb-12">
+
+    <!-- TAB: STUDIO -->
+    <section id="tab-studio" class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs">
+        <div class="flex items-center gap-2 text-emerald-100">
+          <i data-lucide="layers" class="h-4 w-4 shrink-0 text-emerald-400"></i>
+          <span>Quer vídeo de <strong>60 segundos</strong>? GPUs grátis geram <strong>5s–8.5s por vez</strong> — use o montador em cenas para encadear tudo.</span>
+        </div>
+        <button id="jumpStoryboardBtn" type="button" class="rounded-lg bg-emerald-500 px-3 py-1 text-[11px] font-semibold text-zinc-950 hover:bg-emerald-400 transition">
+          Abrir Modo 60s
+        </button>
+      </div>
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+        <!-- Left Controls Column -->
+        <div class="space-y-4 lg:col-span-5">
+
+          <!-- Mode Selector -->
+          <div class="glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Tipo de Geração</label>
+              <span class="text-[10px] font-medium text-emerald-400">Sem edição — cria do zero</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-mode="t2v" class="chip-btn active flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-zinc-200">
+                <i data-lucide="type" class="h-3.5 w-3.5"></i> Texto → Vídeo
+              </button>
+              <button type="button" data-mode="i2v" class="chip-btn flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-zinc-300">
+                <i data-lucide="image" class="h-3.5 w-3.5"></i> Imagem → Vídeo
+              </button>
+            </div>
+          </div>
+
+          <!-- Model Selector -->
+          <div class="glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-zinc-400">IA Open-Source Gratuita</label>
+              <span class="text-[10px] text-zinc-500">Hugging Face</span>
+            </div>
+            <div id="modelList" class="grid grid-cols-1 gap-2"></div>
+          </div>
+
+          <!-- Parameters -->
+          <div class="glass-card p-4 space-y-3.5">
+            <label class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Formato e Duração</label>
+
+            <div>
+              <span class="mb-1.5 block text-[11px] text-zinc-400">Proporção do vídeo</span>
+              <div id="aspectGroup" class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-aspect="9:16" class="chip-btn active rounded-lg py-2 text-center text-xs font-medium text-zinc-200">9:16 (Shorts)</button>
+                <button type="button" data-aspect="16:9" class="chip-btn rounded-lg py-2 text-center text-xs font-medium text-zinc-300">16:9 (YouTube)</button>
+                <button type="button" data-aspect="1:1" class="chip-btn rounded-lg py-2 text-center text-xs font-medium text-zinc-300">1:1 (Feed)</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="mb-1 flex items-center justify-between text-[11px]">
+                <span class="text-zinc-400">Duração de 1 clipe (ZeroGPU)</span>
+                <span id="durationValue" class="font-semibold text-emerald-300">5.0s</span>
+              </div>
+              <input id="durationRange" type="range" min="2" max="8.5" step="0.5" value="5" class="w-full accent-emerald-500 cursor-pointer" />
+              <div class="mt-1 flex justify-between text-[10px] text-zinc-500">
+                <span>2s (rápido)</span>
+                <span>8.5s (máx. típico)</span>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-surface-950 px-3 py-2 cursor-pointer">
+              <div>
+                <p class="text-xs font-medium text-zinc-200">Velocidade normal (recomendado)</p>
+                <p class="text-[10px] text-zinc-500">Desmarque para slow motion cinematográfico</p>
+              </div>
+              <input id="normalSpeedToggle" type="checkbox" checked class="h-4 w-4 rounded accent-emerald-500" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Prompt & Launcher Column -->
+        <div class="space-y-4 lg:col-span-7">
+
+          <!-- Prompt Builder Card -->
+          <div class="glass-card p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="promptInput" class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Descreva o vídeo que a IA vai gerar</label>
+              <div class="flex items-center gap-1.5">
+                <button id="randomPromptBtn" type="button" class="secondary-btn flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium text-zinc-200">
+                  <i data-lucide="dice-5" class="h-3 w-3"></i> Ideia pronta
+                </button>
+                <button id="clearPromptBtn" type="button" class="secondary-btn rounded-lg px-2.5 py-1 text-[11px] font-medium text-zinc-400 hover:text-zinc-200">
+                  Limpar
+                </button>
+              </div>
+            </div>
+
+            <textarea id="promptInput" rows="4" placeholder="Ex.: A majestic dragon flying over a medieval castle at sunrise, slow tracking shot, cinematic lighting, highly detailed..." class="w-full resize-none rounded-xl border border-zinc-800 bg-surface-950 p-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/40"></textarea>
+
+            <div>
+              <p class="mb-1.5 text-[11px] font-medium text-zinc-400">Clique para adicionar câmera, luz e movimento (em inglês funciona melhor nas IAs):</p>
+              <div id="styleChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Final Optimized Prompt Preview -->
+            <div class="rounded-xl border border-zinc-800 bg-surface-950 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Prompt final pronto para colar</span>
+                <button id="copyPromptBtn" type="button" class="secondary-btn flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium text-zinc-200">
+                  <i data-lucide="copy" class="h-3 w-3"></i> Copiar
+                </button>
+              </div>
+              <p id="finalPromptPreview" class="text-xs leading-relaxed text-zinc-200 font-mono break-words min-h-[36px]"></p>
+            </div>
+
+            <!-- Error Alert -->
+            <div id="errorBanner" class="hidden items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+              <div class="flex items-center gap-2">
+                <i data-lucide="alert-circle" class="h-4 w-4 shrink-0 text-rose-400"></i>
+                <span id="errorText"></span>
+              </div>
+              <button id="dismissErrorBtn" type="button" class="text-rose-300 hover:text-white">
+                <i data-lucide="x" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Primary Actions -->
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <button id="launchFreeSpaceBtn" type="button" class="gradient-btn flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/50">
+                <i data-lucide="external-link" class="h-4 w-4"></i>
+                <span>Copiar e Gerar Grátis na Nuvem</span>
+              </button>
+              <button id="simulateBtn" type="button" class="secondary-btn flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-zinc-100">
+                <i data-lucide="play" class="h-4 w-4 text-emerald-400"></i>
+                <span>Simular Prévia &amp; Salvar</span>
+              </button>
+            </div>
+            <p class="text-[11px] text-zinc-400 text-center">
+              O botão verde copia o prompt, salva nos seus <strong>Salvos</strong> e abre direto a GPU gratuita do modelo escolhido no Hugging Face (sem cartão de crédito).
+            </p>
+          </div>
+
+          <!-- Preview Canvas Card -->
+          <div class="glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm font-semibold text-white">Prévia da Cena (Simulador)</h2>
+                <span id="renderBadge" class="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-medium text-zinc-300">Pronto</span>
+              </div>
+              <button id="downloadFrameBtn" type="button" disabled class="secondary-btn flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed">
+                <i data-lucide="download" class="h-3.5 w-3.5"></i> Baixar Quadro
+              </button>
+            </div>
+
+            <div class="relative flex min-h-[220px] w-full items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-surface-950 p-3">
+              <div id="emptyStage" class="flex flex-col items-center justify-center text-center px-4">
+                <i data-lucide="clapperboard" class="mb-2 h-8 w-8 text-zinc-600"></i>
+                <p class="text-xs font-medium text-zinc-300">Clique em "Simular Prévia &amp; Salvar" para visualizar o formato</p>
+                <p class="mt-1 text-[11px] text-zinc-500">Para gerar o vídeo MP4 real com a IA, clique no botão verde acima.</p>
+              </div>
+              <canvas id="previewCanvas" width="640" height="360" class="hidden max-h-[300px] max-w-full rounded-lg border border-zinc-700 shadow-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: 60s STORYBOARD -->
+    <section id="tab-storyboard" class="hidden space-y-4">
+      <div class="glass-card p-4 sm:p-5 space-y-3 border-emerald-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="sbTopicInput" class="text-sm font-semibold text-white">Cole ou escreva seu prompt aqui</label>
+          <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">Divide automático em cenas de 60s</span>
+        </div>
+        <textarea id="sbTopicInput" rows="3" placeholder="Cole seu prompt completo aqui ou descreva a ideia do vídeo de 60 segundos..." class="w-full resize-y rounded-xl border border-zinc-700 bg-surface-950 p-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/40"></textarea>
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div>
+            <label for="sbTotalSelect" class="mb-1 block text-[10px] font-medium text-zinc-400">Duração total</label>
+            <select id="sbTotalSelect" class="w-full rounded-xl border border-zinc-800 bg-surface-950 px-2.5 py-2 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none">
+              <option value="30">30s</option>
+              <option value="60" selected>60s (1 min)</option>
+              <option value="90">90s</option>
+            </select>
+          </div>
+          <div>
+            <label for="sbClipSelect" class="mb-1 block text-[10px] font-medium text-zinc-400">Por clipe</label>
+            <select id="sbClipSelect" class="w-full rounded-xl border border-zinc-800 bg-surface-950 px-2.5 py-2 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none">
+              <option value="5" selected>5s</option>
+              <option value="6">6s</option>
+              <option value="7.5">7.5s</option>
+            </select>
+          </div>
+          <div class="col-span-2 flex items-end">
+            <button id="sbGenerateBtn" type="button" class="gradient-btn flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              Montar Cenas
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-4 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-semibold text-white">Montador de Vídeo 60 Segundos</h2>
+              <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Grátis em cenas</span>
+            </div>
+            <p class="mt-1 text-xs text-zinc-400 leading-relaxed max-w-2xl">
+              Nenhuma GPU gratuita gera 60s em um único clique (o limite técnico é 5s–8.5s por geração). O jeito real é dividir em <strong>10 ou 12 clipes curtos</strong>, usar o último frame da cena anterior como imagem da próxima (I2V) e juntar tudo em 1 MP4 de 60s.
+            </p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] text-zinc-400">Progresso salvo</p>
+            <p id="sbProgressText" class="text-sm font-bold text-emerald-400">0 / 12 cenas (0s)</p>
+          </div>
+        </div>
+
+        <div class="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+          <div id="sbProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-300"></div>
+        </div>
+
+      </div>
+
+      <div id="sbGrid" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+
+      <!-- Join Clips Card -->
+      <div class="glass-card p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Juntar todas as cenas em 1 MP4 de 60s</h3>
+            <p class="text-[11px] text-zinc-400">Depois de baixar as cenas como <code class="text-zinc-200">cena01.mp4</code>, <code class="text-zinc-200">cena02.mp4</code>... jogue tudo no CapCut em ordem ou rode o comando FFmpeg abaixo no Windows.</p>
+          </div>
+          <button id="copyFfmpegBtn" type="button" class="secondary-btn flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200">
+            <i data-lucide="copy" class="h-3.5 w-3.5"></i> Copiar comando
+          </button>
+        </div>
+        <pre id="ffmpegPreview" class="overflow-x-auto rounded-xl border border-zinc-800 bg-surface-950 p-3 text-[11px] text-zinc-300 font-mono leading-relaxed"></pre>
+      </div>
+    </section>
+
+        <!-- TAB: FREE GPUs DIRECTORY -->
+    <section id="tab-spaces" class="hidden space-y-4">
+      <div class="glass-card p-5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold text-white">Onde gerar vídeos de graça na nuvem</h2>
+          <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">Sem cartão de crédito</span>
+        </div>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          O Hugging Face oferece o <strong>ZeroGPU</strong> em contas pessoais gratuitas (até cerca de 5 minutos de GPU por dia em fila compartilhada). Todo o processamento roda nos servidores deles, não no seu PC.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="glass-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-white">LTX Video ZeroGPU Optimized</h3>
+            <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">T2V + I2V</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Gera vídeo por texto ou a partir de uma imagem, com ajuste automático de duração (até 8.5s) e opção de slow motion ou velocidade normal.
+          </p>
+          <a href="https://huggingface.co/spaces/DeepRat/LTX-Video-ZeroGPU-Optimized" target="_blank" rel="noopener noreferrer" class="gradient-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-white">
+            Abrir Space Grátis <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+          </a>
+        </div>
+
+        <div class="glass-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-white">Catálogo Video Generation (Spaces)</h3>
+            <span class="rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-medium text-sky-300">Wan 2.2 / LTX</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Lista atualizada com todos os Spaces gratuitos de geração de vídeo da comunidade (incluindo Wan 2.2 14B, LTX-Video e novidades open-source).
+          </p>
+          <a href="https://huggingface.co/spaces?category=video-generation" target="_blank" rel="noopener noreferrer" class="secondary-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-zinc-100">
+            Explorar Spaces Grátis <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+          </a>
+        </div>
+
+        <div class="glass-card p-4 space-y-2.5 md:col-span-2">
+          <h3 class="text-sm font-semibold text-white">Dicas rápidas para economizar sua cota grátis diária</h3>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs text-zinc-300">
+            <div class="rounded-xl border border-zinc-800 bg-surface-950 p-3">
+              <p class="font-semibold text-white mb-1">1. Crie conta grátis</p>
+              <p class="text-[11px] text-zinc-400">Fazer login no Hugging Face aumenta sua prioridade e cota no ZeroGPU comparado ao uso anônimo.</p>
+            </div>
+            <div class="rounded-xl border border-zinc-800 bg-surface-950 p-3">
+              <p class="font-semibold text-white mb-1">2. Comece com 3s–5s</p>
+              <p class="text-[11px] text-zinc-400">Clipes mais curtos gastam menos segundos de GPU e evitam timeout na fila gratuita.</p>
+            </div>
+            <div class="rounded-xl border border-zinc-800 bg-surface-950 p-3">
+              <p class="font-semibold text-white mb-1">3. Prompt em inglês</p>
+              <p class="text-[11px] text-zinc-400">Modelos open-source como Wan 2.2 e LTX respondem muito melhor a prompts diretos em inglês.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SAVED GALLERY -->
+    <section id="tab-gallery" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold text-white">Prompts e Prévias Salvos</h2>
+          <p class="text-xs text-zinc-400">Ficam guardados neste navegador para você reutilizar sempre que gerar novos vídeos.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="galleryFilter" class="rounded-lg border border-zinc-800 bg-surface-900 px-3 py-1.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none">
+            <option value="all">Todos</option>
+            <option value="t2v">Texto → Vídeo</option>
+            <option value="i2v">Imagem → Vídeo</option>
+          </select>
+          <button id="clearGalleryBtn" type="button" class="rounded-lg border border-zinc-800 bg-surface-900 px-3 py-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/10 hover:border-rose-500/40 transition">
+            Limpar tudo
+          </button>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="galleryEmpty" class="glass-card flex flex-col items-center justify-center py-14 text-center px-4">
+        <i data-lucide="bookmark" class="mb-2 h-8 w-8 text-zinc-600"></i>
+        <p class="text-sm font-medium text-zinc-300">Nada salvo ainda</p>
+        <p class="mt-1 text-xs text-zinc-500">Ao gerar ou simular uma cena na aba "Gerar Vídeo", ela fica salva aqui.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 rounded-xl border border-zinc-700 bg-surface-850 px-3.5 py-2.5 text-xs font-medium text-white shadow-2xl">
+    <i id="toastIcon" data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    const MODELS = [
+      {
+        id: 'ltx-zerogpu',
+        name: 'LTX Video (ZeroGPU)',
+        modes: ['t2v', 'i2v'],
+        badge: 'Até 8.5s • Grátis',
+        desc: 'Gera vídeo por texto ou imagem com configuração automática para não dar timeout.',
+        spaceUrl: 'https://huggingface.co/spaces/DeepRat/LTX-Video-ZeroGPU-Optimized'
+      },
+      {
+        id: 'wan-22-spaces',
+        name: 'Wan 2.2 (Alibaba Open-Source)',
+        modes: ['t2v', 'i2v'],
+        badge: 'Forte movimento • Grátis',
+        desc: 'Um dos modelos open-source mais fortes para cenas dinâmicas. Abre os Spaces com ZeroGPU.',
+        spaceUrl: 'https://huggingface.co/spaces?category=video-generation'
+      },
+      {
+        id: 'hunyuan-spaces',
+        name: 'HunyuanVideo 1.5 (Tencent)',
+        modes: ['t2v'],
+        badge: 'Alta qualidade • Open',
+        desc: 'Excelente qualidade de movimento e fidelidade ao prompt em clipes curtos.',
+        spaceUrl: 'https://huggingface.co/spaces?category=video-generation'
+      }
+    ];
+
+    const STYLE_CHIPS = [
+      'slow push-in',
+      'tracking shot',
+      'low angle',
+      'drone shot',
+      'cinematic lighting',
+      'golden hour',
+      'shallow depth of field',
+      'photorealistic'
+    ];
+
+    const SAMPLE_PROMPTS = [
+      'A giant Tyrannosaurus rex walking through a misty prehistoric jungle at sunrise, rain dripping off massive ferns, low angle tracking shot, cinematic photorealistic lighting',
+      'A majestic dragon flying over a medieval castle surrounded by morning clouds, dynamic drone shot, epic cinematic lighting',
+      'A red sports car drifting along a wet neon city street at night, glowing reflections on asphalt, tracking shot, photorealistic',
+      'A lone astronaut stepping across a sunlit lunar crater with Earth glowing in the black sky, dust floating, slow push-in'
+    ];
+
+    const STORAGE_KEY_GALLERY = 'gerador_video_ia_free_v1';
+
+    let state = {
+      activeTab: 'studio',
+      mode: 't2v',
+      selectedModelId: MODELS[0].id,
+      aspectRatio: '9:16',
+      duration: 5.0,
+      normalSpeed: true,
+      gallery: [],
+      animId: null,
+      toastTimer: null,
+      hasPreview: false
+    };
+
+    function safeGet(k) {
+      try { return localStorage.getItem(k); } catch (e) { return null; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); } catch (e) { /* ignore */ }
+    }
+
+    function getSelectedModel() {
+      return MODELS.find(m => m.id === state.selectedModelId) || MODELS[0];
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastMessage').textContent = msg;
+      icon.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle-2');
+      icon.className = 'h-4 w-4 ' + (type === 'error' ? 'text-rose-400' : 'text-emerald-400');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function copyText(text, okMsg = 'Prompt copiado!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg);
+      } catch (e) {
+        showToast('Selecione e copie o prompt manualmente', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showError(msg) {
+      document.getElementById('errorText').textContent = msg;
+      const el = document.getElementById('errorBanner');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function hideError() {
+      const el = document.getElementById('errorBanner');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function buildFinalPrompt() {
+      const raw = document.getElementById('promptInput').value.trim();
+      if (!raw) return 'Escreva uma descrição acima para montar o prompt final.';
+      const speed = state.normalSpeed ? 'real-time natural speed' : 'cinematic slow motion';
+      return `${raw}, ${speed}, aspect ratio ${state.aspectRatio}`;
+    }
+
+    function updateFinalPrompt() {
+      document.getElementById('finalPromptPreview').textContent = buildFinalPrompt();
+    }
+
+    function renderModels() {
+      const wrap = document.getElementById('modelList');
+      const available = MODELS.filter(m => m.modes.includes(state.mode));
+      if (!available.some(m => m.id === state.selectedModelId)) {
+        state.selectedModelId = available[0].id;
+      }
+
+      wrap.innerHTML = available.map(m => {
+        const active = m.id === state.selectedModelId;
+        return `
+          <button type="button" data-model="${m.id}" class="text-left rounded-xl border p-3 transition ${active ? 'border-emerald-500 bg-emerald-500/10' : 'border-zinc-800 bg-surface-950 hover:border-zinc-600'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-white">${m.name}</span>
+              <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">${m.badge}</span>
+            </div>
+            <p class="mt-1 text-[11px] text-zinc-400 leading-snug">${m.desc}</p>
+          </button>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('[data-model]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedModelId = btn.getAttribute('data-model');
+          renderModels();
+        });
+      });
+    }
+
+    function renderStyleChips() {
+      const wrap = document.getElementById('styleChips');
+      wrap.innerHTML = STYLE_CHIPS.map(chip =>
+        `<button type="button" data-chip="${chip}" class="chip-btn rounded-full px-2.5 py-1 text-[10px] font-medium text-zinc-300">+ ${chip}</button>`
+      ).join('');
+      wrap.querySelectorAll('[data-chip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-chip');
+          const ta = document.getElementById('promptInput');
+          const cur = ta.value.trim();
+          if (!cur.toLowerCase().includes(val.toLowerCase())) {
+            ta.value = cur ? `${cur}, ${val}` : val;
+            updateFinalPrompt();
+          }
+          ta.focus();
+        });
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['studio', 'storyboard', 'spaces', 'gallery'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === tab;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-zinc-400', !isActive);
+      });
+      if (tab === 'gallery') renderGallery();
+      if (tab === 'storyboard') renderStoryboard();
+    }
+
+    function saveEntry(promptText) {
+      const model = getSelectedModel();
+      const entry = {
+        id: 'vid_' + Date.now(),
+        mode: state.mode,
+        modelId: model.id,
+        modelName: model.name,
+        spaceUrl: model.spaceUrl,
+        prompt: promptText,
+        aspectRatio: state.aspectRatio,
+        duration: state.duration,
+        normalSpeed: state.normalSpeed,
+        createdAt: new Date().toISOString()
+      };
+      state.gallery.unshift(entry);
+      if (state.gallery.length > 40) state.gallery = state.gallery.slice(0, 40);
+      safeSet(STORAGE_KEY_GALLERY, JSON.stringify(state.gallery));
+      updateGalleryBadges();
+      return entry;
+    }
+
+    function loadGallery() {
+      const raw = safeGet(STORAGE_KEY_GALLERY);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function updateGalleryBadges() {
+      const count = String(state.gallery.length);
+      document.getElementById('galleryCountBadge').textContent = count;
+      document.getElementById('galleryCountBadgeMobile').textContent = count;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderGallery() {
+      const filter = document.getElementById('galleryFilter').value;
+      const items = state.gallery.filter(it => filter === 'all' ? true : it.mode === filter);
+      const grid = document.getElementById('galleryGrid');
+      const empty = document.getElementById('galleryEmpty');
+
+      if (!items.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map(it => {
+        const dt = new Date(it.createdAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        const modeLbl = it.mode === 'i2v' ? 'Imagem → Vídeo' : 'Texto → Vídeo';
+        return `
+          <div class="glass-card p-3.5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">${modeLbl}</span>
+                <span class="text-[10px] text-zinc-500">${dt}</span>
+              </div>
+              <p class="text-xs font-semibold text-white">${escapeHtml(it.modelName)}</p>
+              <p class="text-[11px] text-zinc-300 leading-relaxed line-clamp-4">${escapeHtml(it.prompt)}</p>
+              <div class="flex items-center gap-2 text-[10px] text-zinc-400">
+                <span>${escapeHtml(it.aspectRatio)}</span>
+                <span>•</span>
+                <span>${it.duration}s</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 pt-2 border-t border-zinc-800/80">
+              <button type="button" data-reuse="${it.id}" class="secondary-btn flex-1 rounded-lg px-2 py-1.5 text-[11px] font-medium text-zinc-200">Reutilizar</button>
+              <button type="button" data-copy="${it.id}" class="secondary-btn rounded-lg px-2 py-1.5 text-[11px] text-zinc-200" title="Copiar prompt">
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+              </button>
+              <a href="${it.spaceUrl}" target="_blank" rel="noopener noreferrer" class="secondary-btn rounded-lg px-2 py-1.5 text-[11px] text-emerald-400" title="Abrir no Space Grátis">
+                <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+              </a>
+              <button type="button" data-del="${it.id}" class="secondary-btn rounded-lg px-2 py-1.5 text-[11px] text-rose-400 hover:bg-rose-500/10" title="Excluir">
+                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+
+      grid.querySelectorAll('[data-reuse]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const it = state.gallery.find(x => x.id === btn.getAttribute('data-reuse'));
+          if (!it) return;
+          state.mode = it.mode;
+          state.selectedModelId = it.modelId;
+          state.aspectRatio = it.aspectRatio;
+          state.duration = it.duration;
+          state.normalSpeed = it.normalSpeed;
+          document.getElementById('promptInput').value = it.prompt.replace(/, (real-time natural speed|cinematic slow motion), aspect ratio .*$/, '');
+          document.getElementById('durationRange').value = String(state.duration);
+          document.getElementById('durationValue').textContent = `${state.duration.toFixed(1)}s`;
+          document.getElementById('normalSpeedToggle').checked = state.normalSpeed;
+          syncModeButtons();
+          syncAspectButtons();
+          renderModels();
+          updateFinalPrompt();
+          switchTab('studio');
+          showToast('Configuração carregada!');
+        });
+      });
+
+      grid.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const it = state.gallery.find(x => x.id === btn.getAttribute('data-copy'));
+          if (it) copyText(it.prompt, 'Prompt copiado!');
+        });
+      });
+
+      grid.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del');
+          state.gallery = state.gallery.filter(x => x.id !== id);
+          safeSet(STORAGE_KEY_GALLERY, JSON.stringify(state.gallery));
+          updateGalleryBadges();
+          renderGallery();
+        });
+      });
+    }
+
+    function stopPreview() {
+      if (state.animId) {
+        cancelAnimationFrame(state.animId);
+        state.animId = null;
+      }
+    }
+
+    function startPreviewCanvas(entry) {
+      stopPreview();
+      const canvas = document.getElementById('previewCanvas');
+      const empty = document.getElementById('emptyStage');
+      empty.classList.add('hidden');
+      canvas.classList.remove('hidden');
+      state.hasPreview = true;
+      document.getElementById('downloadFrameBtn').disabled = false;
+      document.getElementById('renderBadge').textContent = 'Simulado';
+      document.getElementById('renderBadge').className = 'rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-medium text-emerald-300';
+
+      const ctx = canvas.getContext('2d');
+      let w = 640, h = 360;
+      if (entry.aspectRatio === '9:16') { w = 324; h = 576; }
+      else if (entry.aspectRatio === '1:1') { w = 420; h = 420; }
+      canvas.width = w;
+      canvas.height = h;
+
+      const particles = Array.from({ length: 26 }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.5 + Math.random() * 3,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: -0.25 - Math.random() * 0.65,
+        a: 0.25 + Math.random() * 0.5,
+        h: 155 + (i * 6) % 60
+      }));
+
+      let t = 0;
+      function draw() {
+        t += entry.normalSpeed ? 0.018 : 0.008;
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        const shift = Math.sin(t * 0.7) * 14;
+        grad.addColorStop(0, `hsl(${168 + shift}, 46%, 12%)`);
+        grad.addColorStop(0.5, `hsl(${205 - shift}, 48%, 10%)`);
+        grad.addColorStop(1, '#09090b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const ox = w * (0.5 + 0.2 * Math.sin(t * 0.8));
+        const oy = h * (0.4 + 0.16 * Math.cos(t * 0.6));
+        const orb = ctx.createRadialGradient(ox, oy, 8, ox, oy, Math.max(w, h) * 0.45);
+        orb.addColorStop(0, 'rgba(16, 185, 129, 0.30)');
+        orb.addColorStop(0.5, 'rgba(14, 165, 233, 0.12)');
+        orb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = orb;
+        ctx.fillRect(0, 0, w, h);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${p.h}, 80%, 68%, ${p.a})`;
+          ctx.fill();
+        }
+
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.fillRect(14, 14, 168, 26);
+        ctx.fillStyle = '#a7f3d0';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText(`SIMULAÇÃO • ${entry.aspectRatio} • ${entry.duration}s`, 22, 31);
+
+        const cycle = (t * 0.22) % 1;
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        ctx.fillRect(16, h - 18, w - 32, 4);
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(16, h - 18, (w - 32) * cycle, 4);
+
+        ctx.fillStyle = 'rgba(244,244,245,0.92)';
+        ctx.font = '500 12px Inter, sans-serif';
+        const words = entry.prompt.split(' ');
+        const lines = [];
+        let line = '';
+        for (const word of words) {
+          const test = line ? `${line} ${word}` : word;
+          if (ctx.measureText(test).width > w - 40) {
+            lines.push(line);
+            line = word;
+            if (lines.length >= 3) break;
+          } else {
+            line = test;
+          }
+        }
+        if (line && lines.length < 3) lines.push(line);
+        const startY = h - 34 - (lines.length - 1) * 16;
+        lines.forEach((ln, i) => ctx.fillText(ln, 20, startY + i * 16));
+
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.fillText(entry.modelName, 20, startY - 16);
+
+        state.animId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function syncModeButtons() {
+      document.querySelectorAll('[data-mode]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-mode') === state.mode);
+      });
+    }
+
+    function syncAspectButtons() {
+      document.querySelectorAll('#aspectGroup [data-aspect]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-aspect') === state.aspectRatio);
+      });
+    }
+
+    function initEvents() {
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.getAttribute('data-mode');
+          syncModeButtons();
+          renderModels();
+        });
+      });
+
+      document.querySelectorAll('#aspectGroup [data-aspect]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.aspectRatio = btn.getAttribute('data-aspect');
+          syncAspectButtons();
+          updateFinalPrompt();
+        });
+      });
+
+      document.getElementById('durationRange').addEventListener('input', (e) => {
+        state.duration = Number(e.target.value);
+        document.getElementById('durationValue').textContent = `${state.duration.toFixed(1)}s`;
+      });
+
+      document.getElementById('normalSpeedToggle').addEventListener('change', (e) => {
+        state.normalSpeed = e.target.checked;
+        updateFinalPrompt();
+      });
+
+      document.getElementById('promptInput').addEventListener('input', updateFinalPrompt);
+
+      document.getElementById('randomPromptBtn').addEventListener('click', () => {
+        const p = SAMPLE_PROMPTS[Math.floor(Math.random() * SAMPLE_PROMPTS.length)];
+        document.getElementById('promptInput').value = p;
+        updateFinalPrompt();
+      });
+
+      document.getElementById('clearPromptBtn').addEventListener('click', () => {
+        document.getElementById('promptInput').value = '';
+        updateFinalPrompt();
+      });
+
+      document.getElementById('copyPromptBtn').addEventListener('click', () => {
+        const raw = document.getElementById('promptInput').value.trim();
+        if (!raw) return showError('Escreva uma descrição antes de copiar.');
+        hideError();
+        copyText(buildFinalPrompt(), 'Prompt copiado!');
+      });
+
+      document.getElementById('dismissErrorBtn').addEventListener('click', hideError);
+
+      document.getElementById('launchFreeSpaceBtn').addEventListener('click', () => {
+        const raw = document.getElementById('promptInput').value.trim();
+        if (!raw) {
+          showError('Escreva a cena que você quer gerar antes de abrir o Space grátis.');
+          document.getElementById('promptInput').focus();
+          return;
+        }
+        hideError();
+        const finalPrompt = buildFinalPrompt();
+        const entry = saveEntry(finalPrompt);
+        copyText(finalPrompt, 'Prompt copiado! Abrindo GPU gratuita...');
+        window.open(entry.spaceUrl, '_blank', 'noopener,noreferrer');
+        startPreviewCanvas(entry);
+      });
+
+      document.getElementById('simulateBtn').addEventListener('click', () => {
+        const raw = document.getElementById('promptInput').value.trim();
+        if (!raw) {
+          showError('Escreva a cena que você quer testar antes de simular.');
+          document.getElementById('promptInput').focus();
+          return;
+        }
+        hideError();
+        const entry = saveEntry(buildFinalPrompt());
+        startPreviewCanvas(entry);
+        showToast('Prévia simulada e salva!');
+      });
+
+      document.getElementById('downloadFrameBtn').addEventListener('click', () => {
+        if (!state.hasPreview) return;
+        const canvas = document.getElementById('previewCanvas');
+        const a = document.createElement('a');
+        a.download = `previa_video_ia_${Date.now()}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('Quadro salvo em PNG!');
+      });
+
+      document.getElementById('galleryFilter').addEventListener('change', renderGallery);
+      document.getElementById('clearGalleryBtn').addEventListener('click', () => {
+        state.gallery = [];
+        safeSet(STORAGE_KEY_GALLERY, '[]');
+        updateGalleryBadges();
+        renderGallery();
+        showToast('Lista limpa');
+      });
+    }
+
+
+    const STORAGE_KEY_SB = 'gerador_video_ia_storyboard_v1';
+    const SCENE_BEATS = [
+      { label: 'Gancho inicial', shot: 'dramatic low angle establishing shot, atmospheric mist' },
+      { label: 'Introdução do cenário', shot: 'slow wide drone shot revealing the environment' },
+      { label: 'Aproximação', shot: 'slow push-in focusing on the main subject in motion' },
+      { label: 'Ação inicial', shot: 'dynamic tracking shot following movement' },
+      { label: 'Detalhe de tensão', shot: 'close-up cinematic shot with shallow depth of field' },
+      { label: 'Movimento contínuo', shot: 'side tracking shot with natural physics and lighting' },
+      { label: 'Virada de cena', shot: 'fast pan into dramatic composition, volumetric light' },
+      { label: 'Aumento de ritmo', shot: 'handheld cinematic camera moving closer to action' },
+      { label: 'Clímax visual', shot: 'epic wide angle shot, intense lighting and motion' },
+      { label: 'Momento decisivo', shot: 'dramatic close-up with rich shadows and rim light' },
+      { label: 'Respiro / transição', shot: 'slow pull-back revealing the aftermath' },
+      { label: 'Fechamento', shot: 'epic final wide shot fading into golden/moody light' }
+    ];
+
+    let storyboard = {
+      topic: '',
+      totalSec: 60,
+      clipSec: 5,
+      scenes: []
+    };
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function saveStoryboard() {
+      safeSet(STORAGE_KEY_SB, JSON.stringify(storyboard));
+    }
+
+    function loadStoryboard() {
+      const raw = safeGet(STORAGE_KEY_SB);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.scenes)) storyboard = parsed;
+      } catch (e) { /* ignore */ }
+    }
+
+    function buildStoryboard(topic, totalSec, clipSec) {
+      const count = Math.ceil(totalSec / clipSec);
+      const baseTopic = topic.trim() || 'A cinematic prehistoric jungle with a giant dinosaur walking through mist';
+      const scenes = [];
+      for (let i = 0; i < count; i++) {
+        const start = i * clipSec;
+        const end = Math.min(totalSec, start + clipSec);
+        const beat = SCENE_BEATS[i % SCENE_BEATS.length];
+        const cont = i === 0 ? 'opening scene' : 'seamless continuation from previous frame';
+        scenes.push({
+          id: i + 1,
+          start,
+          end,
+          label: beat.label,
+          done: false,
+          prompt: `${baseTopic}, ${beat.shot}, ${cont}, real-time natural speed, aspect ratio ${state.aspectRatio}`
+        });
+      }
+      storyboard = { topic: baseTopic, totalSec, clipSec, scenes };
+      saveStoryboard();
+      renderStoryboard();
+    }
+
+    function updateFfmpegCommand() {
+      const lines = storyboard.scenes.map(s => `file 'cena${String(s.id).padStart(2, '0')}.mp4'`).join('\n');
+      const el = document.getElementById('ffmpegPreview');
+      if (!el) return;
+      el.textContent = `# 1) Crie lista.txt com:\n${lines || "file 'cena01.mp4'"}\n\n# 2) Junte tudo sem perder qualidade:\nffmpeg -f concat -safe 0 -i lista.txt -c copy video_final_${storyboard.totalSec}s.mp4`;
+    }
+
+    function renderStoryboard() {
+      if (!storyboard.scenes.length) {
+        buildStoryboard('A giant Tyrannosaurus rex walking through a misty prehistoric jungle at sunrise', 60, 5);
+        return;
+      }
+      document.getElementById('sbTopicInput').value = storyboard.topic;
+      document.getElementById('sbTotalSelect').value = String(storyboard.totalSec);
+      document.getElementById('sbClipSelect').value = String(storyboard.clipSec);
+
+      const doneCount = storyboard.scenes.filter(s => s.done).length;
+      const doneSec = doneCount * storyboard.clipSec;
+      const pct = Math.min(100, Math.round((doneCount / storyboard.scenes.length) * 100));
+      document.getElementById('sbProgressText').textContent = `${doneCount} / ${storyboard.scenes.length} cenas (${Math.min(storyboard.totalSec, doneSec)}s)`;
+      document.getElementById('sbProgressBar').style.width = `${pct}%`;
+
+      const grid = document.getElementById('sbGrid');
+      grid.innerHTML = storyboard.scenes.map(s => {
+        const modeTag = s.id === 1 ? 'Texto → Vídeo' : 'I2V (último frame anterior)';
+        const modeCls = s.id === 1 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-sky-500/15 text-sky-300';
+        const cardBorder = s.done ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-zinc-800 bg-surface-900';
+        return `
+          <div class="rounded-xl border p-3.5 space-y-2.5 transition ${cardBorder}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-[11px] font-bold text-white">Cena ${String(s.id).padStart(2, '0')}</span>
+                <span class="text-[11px] text-zinc-400 font-mono">${formatTime(s.start)}–${formatTime(s.end)}</span>
+              </div>
+              <span class="rounded-full px-2 py-0.5 text-[10px] font-medium ${modeCls}">${modeTag}</span>
+            </div>
+            <textarea data-sb-prompt="${s.id}" rows="3" class="w-full resize-none rounded-lg border border-zinc-800 bg-surface-950 p-2 text-[11px] text-zinc-200 focus:border-emerald-500 focus:outline-none">${escapeHtml(s.prompt)}</textarea>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-sb-go="${s.id}" class="gradient-btn flex flex-1 items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-white">
+                <i data-lucide="external-link" class="h-3 w-3"></i> Copiar e Gerar Grátis
+              </button>
+              <button type="button" data-sb-done="${s.id}" class="secondary-btn flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-medium ${s.done ? 'text-emerald-300 border-emerald-500/40' : 'text-zinc-300'}">
+                <i data-lucide="${s.done ? 'check-square' : 'square'}" class="h-3.5 w-3.5"></i> ${s.done ? 'Pronta' : 'Feita?'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+      updateFfmpegCommand();
+
+      grid.querySelectorAll('[data-sb-prompt]').forEach(ta => {
+        ta.addEventListener('input', () => {
+          const id = Number(ta.getAttribute('data-sb-prompt'));
+          const sc = storyboard.scenes.find(x => x.id === id);
+          if (sc) {
+            sc.prompt = ta.value;
+            saveStoryboard();
+          }
+        });
+      });
+
+      grid.querySelectorAll('[data-sb-done]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-sb-done'));
+          const sc = storyboard.scenes.find(x => x.id === id);
+          if (sc) {
+            sc.done = !sc.done;
+            saveStoryboard();
+            renderStoryboard();
+          }
+        });
+      });
+
+      grid.querySelectorAll('[data-sb-go]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-sb-go'));
+          const sc = storyboard.scenes.find(x => x.id === id);
+          if (!sc) return;
+          copyText(sc.prompt, `Cena ${String(id).padStart(2, '0')} copiada! Abrindo GPU grátis...`);
+          window.open(getSelectedModel().spaceUrl, '_blank', 'noopener,noreferrer');
+        });
+      });
+    }
+
+    function initStoryboardEvents() {
+      const jump = document.getElementById('jumpStoryboardBtn');
+      if (jump) jump.addEventListener('click', () => switchTab('storyboard'));
+
+      document.getElementById('sbGenerateBtn').addEventListener('click', () => {
+        const topic = document.getElementById('sbTopicInput').value;
+        const total = Number(document.getElementById('sbTotalSelect').value);
+        const clip = Number(document.getElementById('sbClipSelect').value);
+        buildStoryboard(topic, total, clip);
+        showToast(`Roteiro de ${total}s montado em ${storyboard.scenes.length} cenas!`);
+      });
+
+      document.getElementById('copyFfmpegBtn').addEventListener('click', () => {
+        copyText(document.getElementById('ffmpegPreview').textContent, 'Comando FFmpeg copiado!');
+      });
+    }
+
+    function boot() {
+      state.gallery = loadGallery();
+      renderModels();
+      renderStyleChips();
+      updateFinalPrompt();
+      updateGalleryBadges();
+      loadStoryboard();
+      initEvents();
+      initStoryboardEvents();
+      switchTab('storyboard');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
